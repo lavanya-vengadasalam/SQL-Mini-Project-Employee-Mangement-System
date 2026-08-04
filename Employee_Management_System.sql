@@ -1,0 +1,45 @@
+CREATE DATABASE employee_management_system;
+CREATE TABLE Employees (Emp_ID INT,Emp_Name VARCHAR(50),Gender VARCHAR(10),DOB DATE,Salary DECIMAL(10,2),Dept_ID INT);
+SELECT * FROM Employees;
+CREATE TABLE Departmentss (dept_id INT,dept_name VARCHAR(50),location VARCHAR(50));
+SELECT * FROM Departmentss;
+CREATE TABLE projects (project_id INT,project_name VARCHAR(50),budget DECIMAL(12,2));
+SELECT * FROM projects;
+CREATE TABLE employee_projects (employee_id INT,project_id INT);
+SELECT * FROM employee_projects;
+ALTER TABLE employees ADD email VARCHAR(100);
+ALTER TABLE employees ALTER COLUMN salary TYPE NUMERIC(12,2);
+ALTER TABLE employees DROP COLUMN email;
+ALTER TABLE employees RENAME TO employee_Masters;
+SELECT * FROM employee_Masters;
+INSERT INTO employee_masters VALUES (1,'Rahul','Male','1998-05-12',45000,102);
+INSERT INTO employee_masters VALUES (2,'Priya','Female','1999-08-15',55000,101);
+INSERT INTO employee_masters VALUES (3,'Arun','Male','1997-03-22',65000,102);
+INSERT INTO employee_masters VALUES (4,'Divya','Female','2000-01-10',50000,103);
+INSERT INTO employee_masters VALUES (5,'Kiran','Male','1996-09-18',70000,102);
+INSERT INTO departmentss VALUES (101,'HR','Chennai'),(102,'IT','Bangalore'),(103,'Finance','Hyderabad');
+INSERT INTO projects VALUES (201,'Payroll System',500000), (202,'Website Development',750000),(203,'Mobile App',1000000);
+INSERT INTO employee_projects VALUES (1,201),(2,202),(3,203),(4,201),(5,202);
+UPDATE employee_masters SET salary = salary + 5000 WHERE emp_name = 'Rahul';
+UPDATE employee_masters SET dept_id=103 WHERE emp_name='Rahul';
+DELETE FROM employee_masters WHERE emp_id=4;
+DELETE FROM departments WHERE dept_id=103;
+SELECT * FROM employee_masters WHERE salary > 50000;
+SELECT * FROM departmentss WHERE dept_name = 'IT';
+SELECT * FROM employee_masterS ORDER BY salary;
+CREATE USER trainee WITH PASSWORD 'trainee123';
+GRANT SELECT ON employee_masters TO trainee;
+GRANT INSERT ON employee_masters TO trainee;
+GRANT SELECT, INSERT, UPDATE ON employee_masters TO trainee;
+GRANT SELECT ON employee_masters TO trainee WITH GRANT OPTION;
+REVOKE UPDATE ON employee_masters FROM trainee;
+REVOKE ALL PRIVILEGES ON employee_masters FROM trainee;
+BEGIN;
+UPDATE employee_masters SET salary=60000 WHERE emp_id=1;
+SAVEPOINT sp1;
+UPDATE employee_masters SET salary=65000 WHERE emp_id=2;
+ROLLBACK TO SAVEPOINT sp1;
+COMMIT;
+
+
+
